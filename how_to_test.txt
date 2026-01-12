@@ -1,0 +1,36 @@
+pip install pygments
+wget -P ~ https://github.com/cyrus-and/gdb-dashboard/raw/master/.gdbinit
+
+make demo
+gdb ./bof_demo
+---- In GDB ----
+dashboard -enabled on
+b main
+b login_and_do
+b sensitive_operation
+dashboard memory watch $rbp-256 512
+run AAAAAAA
+n
+run AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+n
+-----------
+
+gdb ./uaf_demo
+---- In GDB ----
+dashboard -enabled on
+b main
+b privileged_action
+dashboard memory watch s 128
+run
+-----------
+
+
+gdb ./cmd_injection_demo
+---- In GDB ----
+dashboard -enabled on
+b main
+b run_ls_on_user_input
+dashboard memory watch $rbp-256 512
+run hello
+run hello; echo INJECTED; id
+-----------
